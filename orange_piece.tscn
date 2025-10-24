@@ -1,0 +1,15 @@
+[gd_scene load_steps=5 format=3 uid="uid://cqsxwlcv5gqo5"]
+
+[ext_resource type="PackedScene" uid="uid://bmlkkd6axqve8" path="res://piece.tscn" id="1_e15mb"]
+[ext_resource type="Texture2D" uid="uid://dtryo5lpj2o3p" path="res://art/pieces/Orange Piece.png" id="2_6mieu"]
+[ext_resource type="Texture2D" uid="uid://ccav3fsl1jygd" path="res://art/Orange Tile Flash Low.png" id="2_k0671"]
+[ext_resource type="Texture2D" uid="uid://bh3qmyt1p5vdv" path="res://art/Orange Tile Rainbow.png" id="3_fkh7x"]
+
+[node name="orange_piece" instance=ExtResource("1_e15mb")]
+color = "orange"
+cross_texture = ExtResource("2_k0671")
+match_four_texture = ExtResource("2_k0671")
+match_five_texture = ExtResource("3_fkh7x")
+
+[node name="Sprite" parent="." index="0"]
+texture = ExtResource("2_6mieu")

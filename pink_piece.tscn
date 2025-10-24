@@ -1,0 +1,16 @@
+[gd_scene load_steps=6 format=3 uid="uid://cebecga4w1il8"]
+
+[ext_resource type="PackedScene" uid="uid://bmlkkd6axqve8" path="res://piece.tscn" id="1_3elc5"]
+[ext_resource type="Texture2D" uid="uid://cf6t5ryhfufrb" path="res://art/Pink Tile Flash Low.png" id="2_0ftt4"]
+[ext_resource type="Texture2D" uid="uid://idtytq4gtytp" path="res://art/pieces/Pink Piece.png" id="2_ggqes"]
+[ext_resource type="Texture2D" uid="uid://dwj1xy8lntuab" path="res://art/Pink Tile White with Pink Background.png" id="3_ox6ua"]
+[ext_resource type="Texture2D" uid="uid://t84mvfy40g80" path="res://art/Pink Tile Rainbow.png" id="4_tfq3t"]
+
+[node name="pink_piece" instance=ExtResource("1_3elc5")]
+color = "pink"
+cross_texture = ExtResource("2_0ftt4")
+match_four_texture = ExtResource("3_ox6ua")
+match_five_texture = ExtResource("4_tfq3t")
+
+[node name="Sprite" parent="." index="0"]
+texture = ExtResource("2_ggqes")

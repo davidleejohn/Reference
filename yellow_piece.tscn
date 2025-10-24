@@ -1,0 +1,16 @@
+[gd_scene load_steps=6 format=3 uid="uid://cnnkdq1p4qgun"]
+
+[ext_resource type="PackedScene" uid="uid://bmlkkd6axqve8" path="res://piece.tscn" id="1_jw7bu"]
+[ext_resource type="Texture2D" uid="uid://ba6k0rumeon2k" path="res://art/Yellow Tile Flash Low.png" id="2_phw5k"]
+[ext_resource type="Texture2D" uid="uid://cm8syfbykueyp" path="res://art/pieces/Yellow Piece.png" id="2_y6ufa"]
+[ext_resource type="Texture2D" uid="uid://d0wiaifa4am4d" path="res://art/Yellow Tile White Yellow Background.png" id="3_j5411"]
+[ext_resource type="Texture2D" uid="uid://ddol0iulr62oc" path="res://art/Yellow Tile Rainbow.png" id="4_io0yj"]
+
+[node name="yellow_piece" instance=ExtResource("1_jw7bu")]
+color = "yellow"
+cross_texture = ExtResource("2_phw5k")
+match_four_texture = ExtResource("3_j5411")
+match_five_texture = ExtResource("4_io0yj")
+
+[node name="Sprite" parent="." index="0"]
+texture = ExtResource("2_y6ufa")

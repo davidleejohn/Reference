@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bptqcpma285mp"
+path="res://.godot/imported/newer background music.ogg-80c288468f09a11250720825678cc6ce.oggvorbisstr"
+
+[deps]
+
+source_file="res://newer background music.ogg"
+dest_files=["res://.godot/imported/newer background music.ogg-80c288468f09a11250720825678cc6ce.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

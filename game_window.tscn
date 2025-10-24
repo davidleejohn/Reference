@@ -1,0 +1,632 @@
+[gd_scene load_steps=38 format=3 uid="uid://bbkrccorfc6xp"]
+
+[ext_resource type="Texture2D" uid="uid://p6i53f4tbor6" path="res://art/background 2.png" id="1_6nd6v"]
+[ext_resource type="Texture2D" uid="uid://c76gwjf8xf2lg" path="res://art/pieces/honey background.png" id="2_1nmpm"]
+[ext_resource type="Texture2D" uid="uid://3qpm7vohdf6u" path="res://art/pieces/Green Tile White.png" id="2_04fgi"]
+[ext_resource type="Texture2D" uid="uid://6rcnuoyuw8fg" path="res://art/Top UI v 2.png" id="2_5nkrp"]
+[ext_resource type="Texture2D" uid="uid://bmxm3bsg8ehxg" path="res://art/Bottom UI v 2.png" id="3_dctvp"]
+[ext_resource type="Texture2D" uid="uid://b8pnguut6p3ew" path="res://art/pieces/3 honey badgers.png" id="3_r57dn"]
+[ext_resource type="Script" path="res://scripts/grid.gd" id="4_thm6j"]
+[ext_resource type="AudioStream" uid="uid://de7ml04ushwfj" path="res://art/New Project - Drum Machine.wav" id="5_srpct"]
+[ext_resource type="AudioStream" uid="uid://cckumcoqo4h5" path="res://art/match four new.wav" id="7_7s3ku"]
+[ext_resource type="AudioStream" uid="uid://dj8coh08pjq47" path="res://art/laser-45816.wav" id="7_fmbq3"]
+[ext_resource type="AudioStream" uid="uid://c7l3b24ajey7n" path="res://art/New Project - Drum Machine(3).wav" id="8_bdou5"]
+[ext_resource type="AudioStream" uid="uid://bs2mlk5uoudq2" path="res://art/New Project - Drum Machine(4).wav" id="8_sc3u5"]
+[ext_resource type="AudioStream" uid="uid://d2vym2o4xacdn" path="res://art/match five new.wav" id="9_sttsy"]
+[ext_resource type="AudioStream" uid="uid://bptqcpma285mp" path="res://newer background music.ogg" id="11_f4krj"]
+[ext_resource type="Texture2D" uid="uid://cf3gmqrp4ytj5" path="res://art/pieces/Grid Lights.png" id="12_qu2ba"]
+[ext_resource type="AudioStream" uid="uid://bu6ufr3nclrea" path="res://art/The No No Square Song.wav" id="13_re3m5"]
+[ext_resource type="Texture2D" uid="uid://cq2vs3hq4rnji" path="res://art/pieces/lit timer.png" id="16_oi54p"]
+[ext_resource type="Texture2D" uid="uid://bwpwiskgktq27" path="res://art/pieces/lit score.png" id="16_pwium"]
+[ext_resource type="Texture2D" uid="uid://dcsory5iojfer" path="res://art/pause.png" id="17_nnmhx"]
+[ext_resource type="Texture2D" uid="uid://cjwkf3tbp2psy" path="res://art/unpause.png" id="18_i8va3"]
+[ext_resource type="Texture2D" uid="uid://bk4rireund6ri" path="res://art/pieces/honeybadger.png" id="19_6qktw"]
+[ext_resource type="Texture2D" uid="uid://bmqorjt1m6jsq" path="res://art/pieces/game over.png" id="22_b1vas"]
+[ext_resource type="Texture2D" uid="uid://cr4i1uruvmvko" path="res://art/pieces/move freely.png" id="23_h1ese"]
+[ext_resource type="FontFile" uid="uid://be4gqbifg4wnl" path="res://art/pieces/LeagueSpartan-Light.ttf" id="24_r8eau"]
+
+[sub_resource type="SystemFont" id="SystemFont_od8rf"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_atdtf"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ugduq"]
+
+[sub_resource type="Animation" id="Animation_jet1b"]
+resource_name = "Pause Hide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-24, 1542), Vector2(-24, 165)]
+}
+
+[sub_resource type="Animation" id="Animation_kspe7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-24, 1050)]
+}
+
+[sub_resource type="Animation" id="Animation_6ixa6"]
+resource_name = "Unpause"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.966667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-24, 145), Vector2(-24, 1044)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lo7mp"]
+_data = {
+"Pause Hide": SubResource("Animation_jet1b"),
+"RESET": SubResource("Animation_kspe7"),
+"Unpause": SubResource("Animation_6ixa6")
+}
+
+[sub_resource type="Animation" id="Animation_264ac"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1121, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fk3f6"]
+resource_name = "new_pause"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2, 0.233333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1121, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_224h6"]
+resource_name = "new_unpause"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.166667, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1121, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s8jkm"]
+_data = {
+"RESET": SubResource("Animation_264ac"),
+"new_pause": SubResource("Animation_fk3f6"),
+"new_unpause": SubResource("Animation_224h6")
+}
+
+[sub_resource type="SystemFont" id="SystemFont_yjfu1"]
+subpixel_positioning = 0
+
+[sub_resource type="GDScript" id="GDScript_cuo0a"]
+
+[node name="game_window" type="Node2D"]
+
+[node name="background" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_6nd6v")
+metadata/_edit_lock_ = true
+
+[node name="honeyback" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.72549)
+self_modulate = Color(1, 1, 1, 0.717647)
+offset_right = 576.0
+offset_bottom = 1024.0
+texture = ExtResource("2_1nmpm")
+metadata/_edit_lock_ = true
+
+[node name="badger_badge_tracker" type="TextureProgressBar" parent="."]
+offset_left = -22.0
+offset_top = 172.0
+offset_right = 56.0
+offset_bottom = 715.0
+scale = Vector2(1, 1.3)
+max_value = 99.0
+value = 1.0
+fill_mode = 3
+texture_under = ExtResource("3_r57dn")
+texture_over = ExtResource("3_r57dn")
+texture_progress = ExtResource("3_r57dn")
+tint_under = Color(1, 1, 1, 0.345098)
+tint_over = Color(1, 1, 1, 0)
+
+[node name="move freely" type="TextureRect" parent="."]
+offset_left = 122.0
+offset_top = 832.0
+offset_right = 456.0
+offset_bottom = 890.0
+texture = ExtResource("23_h1ese")
+
+[node name="GreenTileWhite" type="Sprite2D" parent="."]
+modulate = Color(0.371288, 0.984739, 0.52763, 0.552941)
+position = Vector2(658, 130)
+scale = Vector2(0.613281, 0.542969)
+texture = ExtResource("2_04fgi")
+
+[node name="top_ui" type="TextureRect" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_5nkrp")
+
+[node name="bottom_ui" type="TextureRect" parent="."]
+visible = false
+offset_top = 932.0
+offset_right = 576.0
+offset_bottom = 1024.0
+texture = ExtResource("3_dctvp")
+
+[node name="grid" type="Node2D" parent="."]
+script = ExtResource("4_thm6j")
+width = 8
+height = 10
+x_start = 64
+y_start = 800
+offset = 64
+y_offset = -4
+
+[node name="destroy_timer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="collapse_timer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="refill_timer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="stuck cursor" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="idle_piece" type="Timer" parent="."]
+wait_time = 2.5
+
+[node name="destruct_sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_srpct")
+pitch_scale = 2.05
+
+[node name="better_match" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_bdou5")
+volume_db = -10.895
+
+[node name="cross_music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_fmbq3")
+volume_db = -6.934
+pitch_scale = 0.51
+
+[node name="match_three_music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_sc3u5")
+volume_db = -5.543
+pitch_scale = 2.0
+
+[node name="match_four_music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_7s3ku")
+volume_db = -0.621
+pitch_scale = 0.65
+
+[node name="match_five_music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_sttsy")
+volume_db = -3.962
+
+[node name="Background_music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_f4krj")
+volume_db = -10.788
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+offset_left = -1.0
+offset_top = 160.0
+offset_right = 575.0
+offset_bottom = 868.0
+texture = ExtResource("12_qu2ba")
+
+[node name="timer_background" type="TextureRect" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="points_needed_container" type="Label" parent="."]
+visible = false
+offset_left = 33.0
+offset_top = 877.0
+offset_right = 123.0
+offset_bottom = 930.0
+theme_override_colors/font_color = Color(0.364706, 0.678431, 1, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.623529, 0.313726, 1)
+theme_override_fonts/font = SubResource("SystemFont_od8rf")
+theme_override_font_sizes/font_size = 24
+
+[node name="world_clock" type="Timer" parent="."]
+
+[node name="clock_container" type="Label" parent="."]
+visible = false
+offset_left = 479.0
+offset_top = 102.0
+offset_right = 642.0
+offset_bottom = 198.0
+theme_override_colors/font_color = Color(1, 0.623529, 0.313726, 1)
+theme_override_colors/font_shadow_color = Color(0.364706, 0.678431, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_od8rf")
+theme_override_font_sizes/font_size = 35
+
+[node name="Pause" type="Button" parent="."]
+visible = false
+offset_left = 11.0
+offset_top = 3.0
+offset_right = 90.0
+offset_bottom = 71.0
+text = "Pause"
+
+[node name="Resume" type="Button" parent="."]
+visible = false
+offset_left = 95.0
+offset_top = 4.0
+offset_right = 177.0
+offset_bottom = 77.0
+text = "Resume"
+
+[node name="Pause_Cover" type="TextureRect" parent="."]
+modulate = Color(0.317085, 0.426096, 0.487985, 1)
+offset_left = -24.0
+offset_top = 1050.0
+offset_right = 595.0
+offset_bottom = 1754.0
+texture = SubResource("CanvasTexture_atdtf")
+metadata/_edit_lock_ = true
+
+[node name="Sound On" type="Button" parent="Pause_Cover"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = -113.0
+offset_right = 92.0
+offset_bottom = -82.0
+action_mode = 0
+text = "Music"
+
+[node name="Sound Off" type="Button" parent="Pause_Cover"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -73.0
+offset_right = 113.0
+offset_bottom = -39.0
+toggle_mode = true
+button_pressed = true
+text = "No Music"
+
+[node name="TextureRect" type="TextureRect" parent="Pause_Cover"]
+visible = false
+layout_mode = 0
+offset_left = 237.0
+offset_top = 828.0
+offset_right = 384.0
+offset_bottom = 868.0
+texture = SubResource("CanvasTexture_ugduq")
+
+[node name="instruction1" type="Label" parent="Pause_Cover"]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 712.54
+offset_right = 590.0
+offset_bottom = 761.54
+text = "1: SET BEFORE SUBMIT"
+
+[node name="instruction2" type="Label" parent="Pause_Cover"]
+visible = false
+layout_mode = 0
+offset_left = 387.0
+offset_top = 831.54
+offset_right = 596.0
+offset_bottom = 880.54
+text = "<-- 3: CHECK & RESET GAME"
+horizontal_alignment = 1
+
+[node name="explainer1" type="Label" parent="Pause_Cover"]
+visible = false
+layout_mode = 0
+offset_left = 29.0
+offset_top = -30.0
+offset_right = 226.0
+offset_bottom = 19.0
+text = "WORKS ON \"GAME OVER\""
+horizontal_alignment = 1
+
+[node name="instruction3" type="Label" parent="Pause_Cover"]
+layout_mode = 0
+offset_left = 218.0
+offset_top = 711.0
+offset_right = 415.0
+offset_bottom = 760.0
+text = "2: SUBMIT SCORE"
+horizontal_alignment = 1
+
+[node name="Thanks" type="Label" parent="Pause_Cover"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 306.0
+offset_right = 534.0
+offset_bottom = 381.0
+theme_override_colors/font_color = Color(0, 0.0156863, 0.933333, 1)
+text = "THANK YOU FOR PLAYING!"
+horizontal_alignment = 1
+
+[node name="SFX on" type="Button" parent="Pause_Cover"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = -112.0
+offset_right = 200.0
+offset_bottom = -81.0
+text = "SFX on"
+
+[node name="SFX off" type="Button" parent="Pause_Cover"]
+layout_mode = 0
+offset_left = 139.0
+offset_top = -73.0
+offset_right = 200.0
+offset_bottom = -42.0
+text = "SFX off"
+
+[node name="board_cover" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Pause_Cover")
+libraries = {
+"": SubResource("AnimationLibrary_lo7mp")
+}
+
+[node name="no_no_song" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_re3m5")
+volume_db = -4.685
+
+[node name="reset" type="Button" parent="."]
+visible = false
+offset_left = 45.0
+offset_top = 84.0
+offset_right = 146.0
+offset_bottom = 115.0
+text = "reset points"
+
+[node name="no_no" type="Button" parent="."]
+visible = false
+offset_left = 255.0
+offset_top = 986.0
+offset_right = 308.0
+offset_bottom = 1020.0
+text = "no no"
+
+[node name="Score Window" type="Button" parent="."]
+visible = false
+offset_left = 193.0
+offset_top = 991.0
+offset_right = 377.0
+offset_bottom = 1023.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Leaderboards"
+metadata/_edit_lock_ = true
+
+[node name="gameover" type="TextureRect" parent="."]
+offset_left = 137.0
+offset_top = 845.0
+offset_right = 441.0
+offset_bottom = 886.0
+texture = ExtResource("22_b1vas")
+
+[node name="Timer" type="TextureProgressBar" parent="."]
+offset_left = 32.0
+offset_top = 157.0
+offset_right = 559.0
+offset_bottom = 197.0
+scale = Vector2(0.98, 0.98)
+texture_under = ExtResource("16_oi54p")
+texture_over = ExtResource("16_oi54p")
+texture_progress = ExtResource("16_oi54p")
+tint_under = Color(0.180005, 0.180005, 0.180005, 1)
+tint_over = Color(0.156863, 0.32549, 0.32549, 0.0823529)
+metadata/_edit_lock_ = true
+
+[node name="Score Bar" type="TextureProgressBar" parent="."]
+offset_left = 32.0
+offset_top = 119.0
+offset_right = 559.0
+offset_bottom = 159.0
+scale = Vector2(0.98, 0.98)
+texture_under = ExtResource("16_pwium")
+texture_over = ExtResource("16_pwium")
+texture_progress = ExtResource("16_pwium")
+tint_under = Color(0.176471, 0.176471, 0.176471, 1)
+tint_over = Color(0.442911, 0.442911, 0.442911, 0.2)
+
+[node name="New Pause" type="Button" parent="."]
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 180.0
+offset_bottom = 111.0
+icon = ExtResource("17_nnmhx")
+
+[node name="Honey Badger" type="Button" parent="."]
+offset_left = 218.0
+offset_top = 869.0
+offset_right = 414.0
+offset_bottom = 1044.0
+scale = Vector2(0.8, 0.8)
+icon = ExtResource("19_6qktw")
+
+[node name="new_points" type="Label" parent="."]
+offset_left = 36.0
+offset_top = 118.0
+offset_right = 317.0
+offset_bottom = 145.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.423405, 0.606989, 0.976819, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0.372549, 1)
+theme_override_fonts/font = ExtResource("24_r8eau")
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+[node name="Menu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_lock_ = true
+
+[node name="new_pause_animation" type="AnimationPlayer" parent="Menu"]
+root_node = NodePath("../TextureRect")
+libraries = {
+"": SubResource("AnimationLibrary_s8jkm")
+}
+
+[node name="TextureRect" type="TextureRect" parent="Menu"]
+layout_mode = 0
+offset_left = 1121.0
+offset_right = 1697.0
+offset_bottom = 1024.0
+texture = ExtResource("1_6nd6v")
+metadata/_edit_lock_ = true
+
+[node name="New Resume" type="Button" parent="Menu/TextureRect"]
+layout_mode = 0
+offset_left = 34.0002
+offset_top = 28.0
+offset_right = 243.0
+offset_bottom = 93.0
+icon = ExtResource("18_i8va3")
+
+[node name="Score" type="Label" parent="Menu/TextureRect"]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 946.0
+offset_right = 488.0
+offset_bottom = 1013.0
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.700905, 0.910765, 0.833286, 1)
+theme_override_colors/font_outline_color = Color(0.87299, 0.785001, 0.877854, 1)
+theme_override_fonts/font = SubResource("SystemFont_yjfu1")
+theme_override_font_sizes/font_size = 36
+script = SubResource("GDScript_cuo0a")
+
+[node name="Button" type="Button" parent="Menu/TextureRect"]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Submit" type="Button" parent="Menu/TextureRect"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 947.0
+offset_right = 140.0
+offset_bottom = 1001.0
+text = "SUBMIT
+SCORE"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 427.0
+offset_top = 31.0001
+offset_right = 467.0
+offset_bottom = 54.0001
+scale = Vector2(1.30045, 2.79339)
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 477.0
+offset_top = 31.0001
+offset_right = 517.0
+offset_bottom = 54.0001
+scale = Vector2(1.30045, 2.79339)
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 527.0
+offset_top = 31.0001
+offset_right = 567.0
+offset_bottom = 54.0001
+scale = Vector2(1.30045, 2.79339)
+
+[node name="Button" type="Button" parent="."]
+modulate = Color(0, 0, 0, 0)
+offset_left = 427.0
+offset_top = 31.0
+offset_right = 435.0
+offset_bottom = 39.0
+scale = Vector2(6.36574, 8.02153)
+
+[node name="Button2" type="Button" parent="."]
+modulate = Color(0, 0, 0, 0)
+offset_left = 477.0
+offset_top = 31.0
+offset_right = 485.0
+offset_bottom = 39.0
+scale = Vector2(6.36574, 8.02153)
+
+[node name="Button3" type="Button" parent="."]
+modulate = Color(0, 0, 0, 0)
+offset_left = 528.0
+offset_top = 31.0
+offset_right = 536.0
+offset_bottom = 39.0
+scale = Vector2(6.36574, 8.02153)
+
+[node name="badger_time" type="Timer" parent="."]
+wait_time = 8.0
+one_shot = true
+
+[connection signal="timeout" from="destroy_timer" to="grid" method="_on_timer_timeout"]
+[connection signal="timeout" from="collapse_timer" to="grid" method="_on_collapse_timer_timeout"]
+[connection signal="timeout" from="refill_timer" to="grid" method="_on_refill_timer_timeout"]
+[connection signal="timeout" from="stuck cursor" to="grid" method="_on_stuck_cursor_timeout"]
+[connection signal="timeout" from="world_clock" to="grid" method="_on_world_clock_timeout"]
+[connection signal="button_down" from="Pause" to="grid" method="_on_pause_button_down"]
+[connection signal="button_down" from="Resume" to="grid" method="_on_resume_button_down"]
+[connection signal="button_down" from="Pause_Cover/Sound On" to="grid" method="_on_sound_on_button_down"]
+[connection signal="button_down" from="Pause_Cover/Sound Off" to="grid" method="_on_sound_off_button_down"]
+[connection signal="pressed" from="Pause_Cover/SFX on" to="grid" method="_on_sfx_on_pressed"]
+[connection signal="pressed" from="Pause_Cover/SFX off" to="grid" method="_on_sfx_off_pressed"]
+[connection signal="button_down" from="reset" to="grid" method="_on_reset_button_down"]
+[connection signal="button_down" from="no_no" to="grid" method="_on_no_no_button_down"]
+[connection signal="button_down" from="Score Window" to="grid" method="_on_score_window_button_down"]
+[connection signal="button_down" from="New Pause" to="grid" method="_on_new_pause_button_down"]
+[connection signal="button_down" from="Honey Badger" to="grid" method="_on_honey_badger_button_down"]
+[connection signal="button_down" from="Menu/TextureRect/New Resume" to="grid" method="_on_new_resume_button_down"]
+[connection signal="button_down" from="Menu/TextureRect/Submit" to="grid" method="_on_submit_button_down"]
+[connection signal="button_down" from="Button" to="grid" method="_on_button_button_down"]
+[connection signal="button_down" from="Button2" to="grid" method="_on_button_2_button_down"]
+[connection signal="button_down" from="Button3" to="grid" method="_on_button_3_button_down"]
+[connection signal="timeout" from="badger_time" to="grid" method="_on_badger_time_timeout"]

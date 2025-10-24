@@ -1,0 +1,16 @@
+[gd_scene load_steps=6 format=3 uid="uid://cjjlosw8ffj5k"]
+
+[ext_resource type="PackedScene" uid="uid://bmlkkd6axqve8" path="res://piece.tscn" id="1_wiqmj"]
+[ext_resource type="Texture2D" uid="uid://bfmvomweux0ws" path="res://art/pieces/Light Green Piece.png" id="2_d5cc5"]
+[ext_resource type="Texture2D" uid="uid://d26thbgnpkh7r" path="res://art/Light Green Tile Flash Low.png" id="2_v3dd2"]
+[ext_resource type="Texture2D" uid="uid://d0f01n1sqk8p5" path="res://art/Light Green Tile White with purple background.png" id="3_flfr1"]
+[ext_resource type="Texture2D" uid="uid://bq3q1qfvvjplo" path="res://art/Light Green Tile Rainbow.png" id="4_8r0gs"]
+
+[node name="light_green_piece" instance=ExtResource("1_wiqmj")]
+color = "light_green"
+cross_texture = ExtResource("2_v3dd2")
+match_four_texture = ExtResource("3_flfr1")
+match_five_texture = ExtResource("4_8r0gs")
+
+[node name="Sprite" parent="." index="0"]
+texture = ExtResource("2_d5cc5")
